@@ -12,8 +12,10 @@ on:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    outputs:
+      refresh_available: ${{ steps.recommendations.outcome == 'success' && steps.recommendations.outputs.recommendations != '' }}
     permissions:
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up QEMU
@@ -37,12 +39,32 @@ jobs:
           format: json
           exit-code: true
       - name: Image recommendations
+        id: recommendations
         continue-on-error: true
+        if: ${{ !cancelled() }}
         uses: docker/scout-action@b265cd48f8a1451d2680815b3e8dc4ed65ee16e7 # v1.30.0
         with:
           command: recommendations
           image: ${{ vars.IMAGE }}
-          only-severities: ${{ inputs && inputs.severities || 'critical,high' }}
-          only-fixed: true
+          only-refresh: true
           summary: true
-          format: json
+  rebuild:
+    needs: scan
+    if: ${{ !cancelled() && needs.scan.outputs.refresh_available == 'true' }}
+    permissions:
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/build.yml
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+  deploy:
+    needs:
+      - scan
+      - rebuild
+    if: ${{ !cancelled() && needs.scan.outputs.refresh_available == 'true' && needs.rebuild.result == 'success' }}
+    permissions:
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
