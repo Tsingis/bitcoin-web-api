@@ -460,8 +460,8 @@
       },
       "Scalar.AspNetCore": {
         "type": "Transitive",
-        "resolved": "3.4.2",
-        "contentHash": "Mq8NwPi9qZzhuCtO5VMizYrBlJPKNexB/B8NPfbLnGs2dyDKjuUH0nPBV5P0SkfZTg9IEFpFnHhLRg9ZuOXVjw=="
+        "resolved": "3.4.3",
+        "contentHash": "W5RMEh/lRMaxhR3TYccxcH0yLNnKwQGF9q8ijB2DDVH/iv5vfjPSo777RUyhnHgCks6SE/li/iXX5ubezlqJ9Q=="
       },
       "Serilog": {
         "type": "Transitive",
@@ -694,7 +694,7 @@
           "Microsoft.AspNetCore.OpenApi": "[10.0.15, 11.0.0)",
           "Microsoft.Extensions.Logging.ApplicationInsights": "[2.23.0, )",
           "ModelContextProtocol.AspNetCore": "[2.4.1, )",
-          "Scalar.AspNetCore": "[3.4.2, )",
+          "Scalar.AspNetCore": "[3.4.3, )",
           "Serilog": "[4.4.2, )",
           "Serilog.AspNetCore": "[11.0.1, )",
           "Serilog.Exceptions": "[8.4.0, )",
