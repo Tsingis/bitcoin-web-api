@@ -12,7 +12,7 @@
     <PackageVersion Include="Testcontainers" Version="4.17.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.1" />
   </ItemGroup>
   <ItemGroup Label="Transitives">
     <PackageVersion Include="Microsoft.OpenApi" Version="[2.13.0,3.0.0)" />
