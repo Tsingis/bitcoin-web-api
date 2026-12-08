@@ -37,12 +37,12 @@
       },
       "Serilog.Sinks.XUnit3": {
         "type": "Direct",
-        "requested": "[2.1.2, )",
-        "resolved": "2.1.2",
-        "contentHash": "WVSzRuJa9TH9OI4oBGACo7JCgQO9KPMipPpwqUvPKCMGPQbWECs1G2w6Qk7qgqbSjz6JxRSrdz6a4aaQnXD+QA==",
+        "requested": "[2.1.6, )",
+        "resolved": "2.1.6",
+        "contentHash": "xpwBbKWubfTiFVdtnL4vKKNWobJKdEB8KJ18SlwWy9wajPimkzoof77AHrv0mqhllmMqzz/NMsgSTAHNL/nbZw==",
         "dependencies": {
-          "Serilog": "4.4.0",
-          "xunit.v3.extensibility.core": "4.0.2"
+          "Serilog": "4.4.2",
+          "xunit.v3.extensibility.core": "4.0.4"
         }
       },
       "Shouldly": {
