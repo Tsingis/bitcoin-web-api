@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright/dotnet:v1.66.0-noble
+FROM mcr.microsoft.com/playwright/dotnet:v1.66.1-noble
 
 WORKDIR /app
 
