@@ -70,13 +70,13 @@ public class MarketService(ILogger<MarketService> logger, IMarketClient marketCl
 
     private static int CalculateLongestDownwardTrend(List<MarketChartPoint> data)
     {
-        var prices = data.Select(x => x.Price).ToList();
+        var prices = data.Select(static x => x.Price).ToList();
         return prices.LongestConsecutiveDecreasingSubset();
     }
 
     private static (DateOnly Date, decimal Volume)? CalculateHighestTradingVolume(List<MarketChartPoint> data)
     {
-        var highestByTotalVolume = data.MaxBy(x => x.TotalVolume);
+        var highestByTotalVolume = data.MaxBy(static x => x.TotalVolume);
 
         return highestByTotalVolume is null
             ? null
@@ -85,14 +85,14 @@ public class MarketService(ILogger<MarketService> logger, IMarketClient marketCl
 
     private static (DateOnly SellDate, DateOnly BuyDate)? CalculateBestBuyAndSellDates(List<MarketChartPoint> data)
     {
-        var prices = data.Select(x => x.Price).ToList();
+        var prices = data.Select(static x => x.Price).ToList();
         if (prices.IsOrderedDecreasing())
         {
             return null;
         }
 
-        var lowestByPrice = data.MinBy(x => x.Price);
-        var highestByPrice = data.MaxBy(x => x.Price);
+        var lowestByPrice = data.MinBy(static x => x.Price);
+        var highestByPrice = data.MaxBy(static x => x.Price);
 
         return lowestByPrice is null || highestByPrice is null
             ? null

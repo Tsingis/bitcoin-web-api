@@ -8,7 +8,7 @@ internal static class PlaywrightHost
         new(Microsoft.Playwright.Playwright.CreateAsync);
 
     private static readonly Lazy<Task<IBrowser>> s_browser =
-        new(async () =>
+        new(static async () =>
         {
             var pw = await s_playwright.Value;
             return await pw.Chromium.LaunchAsync(new() { Headless = true });

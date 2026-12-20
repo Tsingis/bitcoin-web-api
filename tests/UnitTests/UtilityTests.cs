@@ -46,7 +46,7 @@ public class UtilityTests
             TotalVolume = new Random().Next(),
         });
 
-        var prices = marketChartPoints.Select(x => x.Price).ToList();
+        var prices = marketChartPoints.Select(static x => x.Price).ToList();
         var longest = prices.LongestConsecutiveDecreasingSubset();
 
         prices.ShouldNotBeEmpty();

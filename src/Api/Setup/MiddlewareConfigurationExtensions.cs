@@ -11,9 +11,9 @@ internal static class MiddlewareConfigurationExtensions
     {
         if (configuration.GetValue("AppLogging:ConsoleEnabled", true))
         {
-            app.UseSerilogRequestLogging(options =>
+            app.UseSerilogRequestLogging(static options =>
             {
-                options.GetLevel = (context, _, exception) =>
+                options.GetLevel = static (context, _, exception) =>
                 {
                     if (exception is not null || context.Response.StatusCode >= StatusCodes.Status500InternalServerError)
                     {
@@ -37,14 +37,14 @@ internal static class MiddlewareConfigurationExtensions
         if (configuration.GetValue(EnvVarKeys.UseOutputCache, true))
         {
             app.UseWhen(
-                context =>
+                static context =>
                 {
                     var path = context.Request.Path.Value ?? string.Empty;
                     return !path.StartsWith("/openapi", StringComparison.OrdinalIgnoreCase)
                         && !path.StartsWith("/scalar", StringComparison.OrdinalIgnoreCase)
                         && !path.StartsWith("/swagger", StringComparison.OrdinalIgnoreCase);
                 },
-                branch => branch.UseOutputCache());
+                static branch => branch.UseOutputCache());
         }
 
         const string documentName = "/openapi/v1.json";
@@ -52,14 +52,14 @@ internal static class MiddlewareConfigurationExtensions
 
         app.MapOpenApi(documentName).WithDocumentPerVersion();
 
-        app.UseSwaggerUI(opt =>
+        app.UseSwaggerUI(static opt =>
         {
             opt.RoutePrefix = "swagger";
             opt.DocumentTitle = apiName;
             opt.SwaggerEndpoint(documentName, apiName);
         });
 
-        app.MapScalarApiReference(endpointPrefix: "/scalar", opt =>
+        app.MapScalarApiReference(endpointPrefix: "/scalar", static opt =>
         {
             opt.Title = apiName;
             opt.ShowSidebar = true;
@@ -74,7 +74,7 @@ internal static class MiddlewareConfigurationExtensions
             app.UseHttpsRedirection();
         }
 
-        app.Use(async (context, next) =>
+        app.Use(static async (context, next) =>
         {
             context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
             context.Response.Headers.Append("X-Frame-Options", "DENY");

@@ -29,18 +29,18 @@ public static class ServiceConfigurationExtensions
 
         services.AddSerilog();
 
-        services.AddApiVersioning(opt =>
+        services.AddApiVersioning(static opt =>
         {
             opt.DefaultApiVersion = new ApiVersion(1);
             opt.AssumeDefaultVersionWhenUnspecified = true;
             opt.ApiVersionReader = new UrlSegmentApiVersionReader();
-        }).AddApiExplorer(opt =>
+        }).AddApiExplorer(static opt =>
         {
             opt.GroupNameFormat = "'v'VVV";
             opt.SubstituteApiVersionInUrl = true;
-        }).AddOpenApi(opt =>
+        }).AddOpenApi(static opt =>
         {
-            opt.Document.AddDocumentTransformer((document, _, _) =>
+            opt.Document.AddDocumentTransformer(static (document, _, _) =>
             {
                 document.Servers = [];
                 return Task.CompletedTask;
@@ -51,7 +51,7 @@ public static class ServiceConfigurationExtensions
             opt.Document.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
         });
 
-        services.Configure<JsonOptions>(opt =>
+        services.Configure<JsonOptions>(static opt =>
         {
             var serializerOptions = opt.SerializerOptions;
             serializerOptions.WriteIndented = true;
@@ -61,18 +61,18 @@ public static class ServiceConfigurationExtensions
             serializerOptions.PropertyNameCaseInsensitive = true;
             serializerOptions.Converters.Add(new JsonStringEnumConverter());
         });
-        services.Configure<KestrelServerOptions>(opt =>
+        services.Configure<KestrelServerOptions>(static opt =>
         {
             opt.AddServerHeader = false;
         });
 
-        services.AddOutputCache(opt =>
+        services.AddOutputCache(static opt =>
         {
             opt.DefaultExpirationTimeSpan = TimeSpan.FromSeconds(10);
-            opt.AddBasePolicy(builder => builder.Cache());
+            opt.AddBasePolicy(static builder => builder.Cache());
         });
 
-        services.AddHsts(opt =>
+        services.AddHsts(static opt =>
         {
             opt.MaxAge = TimeSpan.FromDays(365);
             opt.IncludeSubDomains = true;
@@ -82,28 +82,28 @@ public static class ServiceConfigurationExtensions
         services.AddHealthChecks();
 
         services.AddMcpServer()
-            .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
+            .WithHttpTransport(static options => options.SessionMode = HttpServerSessionMode.Stateless)
             .WithTools<BitcoinMarketTools>();
 
         services.AddHttpClient();
 
-        services.ConfigureApplicationCookie(options =>
+        services.ConfigureApplicationCookie(static options =>
         {
             options.Cookie.HttpOnly = true;
             options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             options.Cookie.SameSite = SameSiteMode.Strict;
         });
 
-        services.AddRateLimiter(opt =>
+        services.AddRateLimiter(static opt =>
         {
-            opt.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+            opt.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(static httpContext =>
             {
                 var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
                 var path = httpContext.Request.Path.ToString();
 
                 return RateLimitPartition.GetFixedWindowLimiter(
                     partitionKey: $"{ip}-{path}",
-                    factory: _ => new FixedWindowRateLimiterOptions
+                    factory: static _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 5,
                         Window = TimeSpan.FromSeconds(30),
@@ -112,7 +112,7 @@ public static class ServiceConfigurationExtensions
                     });
             });
 
-            opt.OnRejected = async (context, cancellationToken) =>
+            opt.OnRejected = static async (context, cancellationToken) =>
             {
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.TooManyRequests;
                 await context.HttpContext.Response

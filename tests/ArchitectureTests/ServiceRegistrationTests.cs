@@ -15,7 +15,7 @@ public class ServiceRegistrationTests
         var builder = WebApplication.CreateBuilder();
         builder.Services.AddServices(builder.Environment);
 
-        var marketClient = builder.Services.SingleOrDefault(x => x.ServiceType == typeof(IMarketClient));
+        var marketClient = builder.Services.SingleOrDefault(static x => x.ServiceType == typeof(IMarketClient));
 
         marketClient.ShouldNotBeNull("Service is not registered");
         marketClient.Lifetime.ShouldBe(ServiceLifetime.Scoped);
@@ -27,7 +27,7 @@ public class ServiceRegistrationTests
         var builder = WebApplication.CreateBuilder();
         builder.Services.AddServices(builder.Environment);
 
-        var marketService = builder.Services.SingleOrDefault(x => x.ServiceType == typeof(IMarketService));
+        var marketService = builder.Services.SingleOrDefault(static x => x.ServiceType == typeof(IMarketService));
 
         marketService.ShouldNotBeNull("Service is not registered");
         marketService.Lifetime.ShouldBe(ServiceLifetime.Scoped);

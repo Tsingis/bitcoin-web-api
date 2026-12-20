@@ -41,16 +41,16 @@ public static class MarketChartHelper
     public static List<MarketChartPoint> GetEarliestMarketChartPointsByDate(List<MarketChartPoint> marketChartPoints)
     {
         var grouped = marketChartPoints
-            .GroupBy(x => new
+            .GroupBy(static x => new
             {
                 x.Date.Year,
                 x.Date.Month,
                 x.Date.Day
             })
-            .Select(x => new
+            .Select(static x => new
             {
                 Date = x.Key,
-                Data = x.Select(y => new MarketChartPoint
+                Data = x.Select(static y => new MarketChartPoint
                 {
                     Date = y.Date,
                     Price = y.Price,
@@ -60,9 +60,9 @@ public static class MarketChartHelper
             }).ToList();
 
         var earliestMarketChartPoints = grouped
-            .Select(x =>
+            .Select(static x =>
             {
-                var earliest = x.Data.MinBy(y => y.Date);
+                var earliest = x.Data.MinBy(static y => y.Date);
 
                 if (earliest is null)
                 {

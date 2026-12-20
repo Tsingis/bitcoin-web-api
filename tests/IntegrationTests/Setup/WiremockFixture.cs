@@ -35,7 +35,7 @@ public class WiremockFixture : IAsyncLifetime
             .WithPortBinding(8080, true)
             .WithBindMount(Path.Join(AppContext.BaseDirectory, "wiremock"), "/home/wiremock/mappings")
             .WithWaitStrategy(Wait.ForUnixContainer()
-                .UntilHttpRequestIsSucceeded(request => request
+                .UntilHttpRequestIsSucceeded(static request => request
                     .ForPort(8080)
                     .ForPath("/__admin/mappings")
                     .ForStatusCode(System.Net.HttpStatusCode.OK)))

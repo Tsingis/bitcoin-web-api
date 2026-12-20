@@ -34,13 +34,13 @@ public sealed class TestFactory(WiremockFixture wiremock, bool useOutputCache, b
 
     protected override IHost CreateHost(IHostBuilder builder)
     {
-        builder.ConfigureServices(services =>
+        builder.ConfigureServices(static services =>
         {
             services.AddSingleton(Options.Create(new XUnit3TestOutputSinkOptions()));
             services.AddSingleton<XUnit3TestOutputSink>();
         });
 
-        builder.UseSerilog((ctx, sp, config) =>
+        builder.UseSerilog(static (ctx, sp, config) =>
         {
             config.MinimumLevel.Is(GetLogEventLevel())
                 .MinimumLevel.Override("System", LogEventLevel.Error)

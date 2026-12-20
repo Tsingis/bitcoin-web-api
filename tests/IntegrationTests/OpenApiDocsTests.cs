@@ -86,8 +86,8 @@ public sealed class OpenApiDocsTests(WiremockFixture fixture, ITestOutputHelper 
 
                 var actualResponseCodes = responses
                     .EnumerateObject()
-                    .Select(x => int.Parse(x.Name))
-                    .OrderBy(x => x)
+                    .Select(static x => int.Parse(x.Name))
+                    .OrderBy(static x => x)
                     .ToArray();
 
                 actualResponseCodes.ShouldBe(expectedStatusCodes, $"Unexpected responses for {method.ToUpper()} {path.Name}");

@@ -23,7 +23,7 @@ public sealed class TestFactory : WebApplicationFactory<Program>, IAsyncLifetime
         ArgumentNullException.ThrowIfNull(builder);
 
         builder.UseEnvironment(Environments.Development);
-        builder.ConfigureAppConfiguration((_, builder) =>
+        builder.ConfigureAppConfiguration(static (_, builder) =>
         {
             var settings = new Dictionary<string, string?>
             {
@@ -35,7 +35,7 @@ public sealed class TestFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     protected override IHost CreateHost(IHostBuilder builder)
     {
-        builder.UseSerilog((ctx, sp, config) =>
+        builder.UseSerilog(static (ctx, sp, config) =>
         {
             config.MinimumLevel.Error();
 
@@ -53,7 +53,7 @@ public sealed class TestFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public ValueTask InitializeAsync()
     {
-        UseKestrel(options =>
+        UseKestrel(static options =>
         {
             options.Listen(System.Net.IPAddress.Loopback, 0);
         });
