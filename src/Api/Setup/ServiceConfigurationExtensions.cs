@@ -4,7 +4,9 @@ using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Api.Mcp;
 using Asp.Versioning;
+using Asp.Versioning.ApiExplorer;
 using Microsoft.AspNetCore.Http.Json;
+using Microsoft.AspNetCore.OpenApi;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using ModelContextProtocol.AspNetCore;
 using Serilog;
@@ -38,17 +40,21 @@ public static class ServiceConfigurationExtensions
         {
             opt.GroupNameFormat = "'v'VVV";
             opt.SubstituteApiVersionInUrl = true;
-        }).AddOpenApi(static opt =>
+        });
+
+        services.AddOpenApiCore();
+
+        services.AddSingleton<IAdditionalOpenApiDocumentNameResolver, ApiVersionDocumentNameResolver>();
+        services.AddOpenApi("v1", static opt =>
         {
-            opt.Document.AddDocumentTransformer(static (document, _, _) =>
+            opt.AddDocumentTransformer(static (document, _, _) =>
             {
                 document.Servers = [];
                 return Task.CompletedTask;
             });
 
-            opt.Document.AddOperationTransformer<DateOnlyExampleTransformer>();
-
-            opt.Document.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
+            opt.AddOperationTransformer<DateOnlyExampleTransformer>();
+            opt.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
         });
 
         services.Configure<JsonOptions>(static opt =>
@@ -123,5 +129,12 @@ public static class ServiceConfigurationExtensions
 
         services.AddScoped<IMarketClient, MarketClient>();
         services.AddScoped<IMarketService, MarketService>();
+    }
+
+    internal sealed class ApiVersionDocumentNameResolver(IApiVersionDescriptionProvider provider)
+        : IAdditionalOpenApiDocumentNameResolver
+    {
+        public IEnumerable<string> ResolveDocumentNames() =>
+            provider.ApiVersionDescriptions.Select(description => description.GroupName);
     }
 }
