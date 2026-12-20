@@ -14,7 +14,7 @@ public static class EnvVarKeys
 
 public static class EnvVarUtils
 {
-    public static bool UseMockServer => HasNoApiUrl();
+    public static bool UseMockServer => IsMockApiUrl();
 
     public static bool ShowMockServerLogs =>
         bool.TryParse(Environment.GetEnvironmentVariable(EnvVarKeys.ShowMockServerLogs), out var value) && value;
@@ -28,8 +28,14 @@ public static class EnvVarUtils
     public static bool HasNoApiUrl()
     {
         var url = Environment.GetEnvironmentVariable(EnvVarKeys.ApiUrl);
+        return string.IsNullOrEmpty(url);
+    }
+
+    public static bool IsMockApiUrl()
+    {
+        var url = Environment.GetEnvironmentVariable(EnvVarKeys.ApiUrl);
         return string.IsNullOrEmpty(url)
-            || url.Contains("localhost")
-            || url.Contains("wiremock");
+            || url.Contains("localhost", StringComparison.OrdinalIgnoreCase)
+            || url.Contains("wiremock", StringComparison.OrdinalIgnoreCase);
     }
 }
