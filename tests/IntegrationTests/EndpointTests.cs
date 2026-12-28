@@ -73,7 +73,7 @@ public sealed class EndpointsTests(WiremockFixture fixture, ITestOutputHelper ou
 
         var result = await _client.GetAsync(url, cancellationToken: ct);
 
-        result.StatusCode.ShouldBeOneOf(HttpStatusCode.NoContent);
+        result.StatusCode.ShouldBe(HttpStatusCode.NoContent);
     }
 
     [Theory]
@@ -118,7 +118,7 @@ public sealed class EndpointsTests(WiremockFixture fixture, ITestOutputHelper ou
 
         var result = await _client.GetAsync(url, cancellationToken: ct);
 
-        result.StatusCode.ShouldBeOneOf(HttpStatusCode.Unauthorized);
+        result.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
     [Theory]
@@ -132,7 +132,7 @@ public sealed class EndpointsTests(WiremockFixture fixture, ITestOutputHelper ou
 
         var result = await _client.GetAsync(url, cancellationToken: ct);
 
-        result.StatusCode.ShouldBeOneOf(HttpStatusCode.BadRequest);
+        result.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
     }
 
     [Fact]

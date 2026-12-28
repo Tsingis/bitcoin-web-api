@@ -47,6 +47,7 @@ public sealed class InfraBehaviorTests(WiremockFixture fixture)
             result = await client.GetAsync(url, cancellationToken: ct);
         }
 
-        result?.StatusCode.ShouldBe(expectedStatusCode);
+        result.ShouldNotBeNull();
+        result.StatusCode.ShouldBe(expectedStatusCode);
     }
 }

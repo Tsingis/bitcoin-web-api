@@ -101,8 +101,8 @@ public class MarketServiceTests
         var result = await _marketService.GetHighestTradingVolume(FromDate, ToDate);
 
         result.ShouldNotBeNull();
-        result?.Date.ShouldBe(new DateOnly(2021, 1, 5));
-        result?.Volume.ShouldBe(500m);
+        result.Value.Date.ShouldBe(new DateOnly(2021, 1, 5));
+        result.Value.Volume.ShouldBe(500m);
     }
 
     [Fact]
@@ -119,8 +119,8 @@ public class MarketServiceTests
         var result = await _marketService.GetBestBuyAndSellDates(FromDate, ToDate);
 
         result.ShouldNotBeNull();
-        result?.BuyDate.ShouldBe(new DateOnly(2021, 1, 4));
-        result?.SellDate.ShouldBe(new DateOnly(2021, 1, 5));
+        result.Value.BuyDate.ShouldBe(new DateOnly(2021, 1, 4));
+        result.Value.SellDate.ShouldBe(new DateOnly(2021, 1, 5));
     }
 
     [Fact]
